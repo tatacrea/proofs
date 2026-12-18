@@ -1,0 +1,26 @@
+---
+title: "The dots and circles problem"
+format:
+  typst:
+    filters:
+    - typst-math
+---
+
+This is a summary of my written thoughtwork to wrap my head around the
+problem posed (and solved) [here](https://www.youtube.com/watch?v=j2OwxOGwadU)
+
+I now show that 
+
+The formula for expected values is given as $E[x] = sum (x p(x))$
+
+Linearity of expectations, $E[x+y] = E[x] + E[y]$; we start with the LHS and take the RHS as the goal. Using the formula for expected values as shown above,
+
+$$
+E[x+y] &= sum_(x,y)((x+y) + p(x,y)) \
+&= sum_x sum_y (x Pr(y|x) Pr(x)) + (y Pr(x|y) Pr(y)) \
+&= sum_x (x Pr(y|x) Pr(x)) + sum_y (y Pr(x|y) Pr(y)) \
+&= 1 sum_x Pr(x) x + 1 sum_y Pr(y) + y \
+&= E[x] + E[y]
+$$
+
+Reminding ourselves that the expected values are given for *translations of the circle-net*, an EV of 9.07 means that under the 'steelman' case of min. 9 dots under the circle (i.e., the dots are spread such that it is impossible to get any fewer), there is still at minimum a 7% chance that some translation will cover all 10 dots. This means that any arrangement of 10 dots *will* have some translation that covers all 10.

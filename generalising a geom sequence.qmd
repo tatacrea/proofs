@@ -1,0 +1,40 @@
+---
+title: "Generalising *a* geometric sequence"
+format:
+  typst:
+    filters:
+    - typst-math
+---
+
+Observation: manipulating a geometric sequence
+
+$$
+delta^0 + delta^1 + delta^2 + ... + delta^n &= (delta^0 + delta^1 + delta^2 + ... + delta^n (1 - delta)) / (1 - delta) \
+&= (delta^0 + delta^1 + delta^2 + ... + delta^n - delta^1 - delta^2 - ... - delta^n - delta^(n+1)) / (1 - delta) \
+&= (1 - delta^(n+1)) / (1 - delta)
+$$
+
+Extension: bisecting the above
+
+$$
+delta^0 + delta^2 + delta^4 + ... + delta^(2n) &= (delta^0 + delta^2 + delta^4 + ... + delta^(2n) (1 - delta)) / (1 - delta^2) \
+&= (1 - delta^(2(n+1))) / (1 - delta^2) \
+delta^1 + delta^3 + delta^5 + ... + delta^(2n + 1) &= (delta^1 + delta^3 + delta^5 + ... + delta^(2n + 1) (1 - delta)) / (1 - delta^2) \
+&= (delta - delta^(2(n+1)+1)) / (1 - delta^2) \
+&= delta (1 - delta^(2(n+1))) / (1 - delta^2)
+$$
+
+Generalising for $delta^n + delta^(n + p) + delta^(n + 2p) + ... + delta^(n + k p)$: for all $delta, n, k, p$,
+
+$$
+delta^(n + 0p) + delta^(n + 1p) + ... + delta^(n + k p) &= (delta^n + delta^(n + p) + ... + delta^(n + k p) (1 - delta^p)) / (1 - delta^p) \
+&= (delta^n + delta^(n + p) + ... + delta^(n + k p) - delta^(n + p) - ... - delta^(n + k p) - delta^(n + (k+1) p)) / (1 - delta^p) \
+&= (delta^n - delta^(n + (k+1)p)) / (1 - delta^p) \
+&= delta^n (1 - delta^((k+1)p)) / (1 - delta^p)
+$$
+
+Limit for an infinite sequence: for all $n, p$, and values of $delta "s.t." |delta| in (0, 1)$,
+
+$$
+lim_(k arrow.r infinity) delta^n (1 - delta^((k+1)p)) / (1 - delta^p) &=  (delta^n) / (1 - delta^p)
+$$
