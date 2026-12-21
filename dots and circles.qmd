@@ -6,8 +6,8 @@ format:
     - typst-math
 ---
 
-This is a summary of my written thoughtwork to wrap my head around the
-problem posed (and solved) [here](https://www.youtube.com/watch?v=j2OwxOGwadU)
+This is a summary of the written thoughtwork to wrap my head around the
+problem posed (and solved) [here](https://www.youtube.com/watch?v=j2OwxOGwadU).
 
 I now show that 
 

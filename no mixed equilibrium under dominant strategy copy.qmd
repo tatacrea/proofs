@@ -1,0 +1,142 @@
+---
+title: "Proof of no strictly mixed strategies under dominant-strategy equilibrium"
+format:
+  typst:
+    filters:
+    - typst-math
+---
+
+Nash's theorem states that there is a mixed-strategies equilibrium for a finite-strategy game. This understanding of 'mixed strategies' includes pure strategies, as ultimately pure strategies are simply mixed strategies with probabilities $(1, 0)$ or $(0, 1)$. We therefore use the term 'strictly mixed strategies' whose constituent actions have a $Pr(s_i) in (0, 1)$.
+
+We now prove that there are never any strictly mixed strategies under a dominant strategy equilibria with two players/actions. 
+
+::: {.proof}
+Suppose we have a game where $B$ strictly dominates $A$ and $d$ strictly dominates $c$,
+
+```{=typst}
+#align(center)[
+  #table(
+    stroke: (x, y) => (
+      left: if x < 2 or y < 2 { 0pt } else { 1pt },
+      right: if x < 2 or y < 2 { 0pt } else { 1pt },
+      top: if x < 2 or y < 2 { 0pt } else { 1pt },
+      bottom: if x < 2 or y < 2 { 0pt } else { 1pt },
+    ),
+    columns: 4,
+    align: center,
+    [], [], table.cell(colspan: 2)[Player 2],
+    [], [], [$c$], [$d$],
+    table.cell(rowspan: 2, align: horizon)[Player 1], [$A$], [$q_1, q_2$],   [$s_1, p_2$],
+    [$B$], [$p_1, s_2$], [$r_1, r_2$],
+  )
+]
+```
+
+with payoffs such that $p_i > q_i$ and $r_i > s_i$[^1]. To show the impossibility of a strictly mixed equilibrium under these conditions, we solve for mixed strategies.
+
+[^1]: We weaken the conditions imposed by a prisoner's dilemma setup in two ways, where
+
+    - We do not claim that $p > q > r > s$. We simply assert that $u_i (s_i, s_(-i)) > u_i (s'_i, s_(-i)) forall s in S_(-i)$
+    - We allow the players' payoffs to differ, hence e.g., $p_1$ and $p_2$ instead of $p$ for both
+
+Let $Pr(A) = x$ and $Pr(c) = y$. Assuming that player 2 plays a mixed probability $(y, 1 - y)$, player 1's payoffs are given by
+
+$$
+u_1^m (A, sigma_2) &= q_1(y) + s_1(1 - y) \
+&= (q_1 - s_1)y + s_1 \
+u_1^m (B, sigma_2) &= p_1(y) + r_1(1 - y) \
+&= (p_1 - r_1)y + r_1
+$$
+
+Now, we state the condition for which player 1 is indifferent between playing A and B:
+
+$$
+u_1^m (A, sigma_2) &= u_1^m (B, sigma_2) \
+(q_1 - s_1)y + s_1 &= (p_1 - r_1)y + r_1 \
+(q_1 - s_1 - p_1 + r_1)y &= r_1 - s_1 \
+$$
+
+Since $r_1 > s_1$, $r_1 - s_1 > 0$. We now state the probability $y$ in terms of the payoffs:
+
+$$
+y &= (r_1 - s_1) / (q_1 - s_1 - p_1 + r_1) \
+&= (r_1 - s_1) / ((q_1 - p_1) + (r_1 - s_1))
+$$
+
+Remember that $y$ is a probability. It therefore needs to satisfy the condition $y in [0, 1]$, which is equivalent to $y gt.eq 0 and y lt.eq 1$. 
+
+We therefore proceed to prove our statement by contradiction. To be precise, our strategy is to show that when the conditions for $y gt.eq 0$ are fulfilled, $not (y lt.eq 1)$ and vice versa.
+
+We examine the first condition. Given that $r_1 - s_1 > 0$, 
+
+$$
+(r_1 - s_1) / (q_1 - s_1 - p_1 + r_1) gt.eq 0 arrow.r.double.long (q_1 - p_1) + (r_1 - s_1) > 0
+$$
+
+Giving us
+
+$$
+(q_1 - p_1) + (r_1 - s_1) &> 0 \
+(r_1 - s_1) &> (p_1 - q_1)
+$$
+
+
+We now turn to the second condition. To satisfy it, 
+
+$$
+(r_1 - s_1) / ((q_1 - p_1) + (r_1 - s_1)) lt.eq 1
+$$
+
+We now show that $y gt.eq 0 arrow.r.double.long not (y lt.eq 1)$
+
+Once again, we note that
+
+$$
+r_1 - s_1 > 0 arrow.r.double.long (q_1 - p_1) + (r_1 - s_1) > 0
+$$
+
+$$
+(q_1 - p_1) + (r_1 - s_1) &gt.eq (r_1 - s_1) \
+(q_1 - p_1) &gt.eq 0 & "if" (r_1 - s_1) "is positive"
+$$ 
+
+Therefore, the payoffs are such that $(q_1 - p_1) + (r_1 - s_1) gt.eq 0 and (q_1 - p_1) &gt.eq 0$
+
+
+
+Which is impossible because $p_1 > q_1$ 
+
+We now show that $y lt.eq 1 arrow.r.double.long not (y gt.eq 0)$
+
+$$
+(r_1 - s_1) / ((q_1 - p_1) + (r_1 - s_1)) &lt.eq 1 \
+(r_1 - s_1) &lt.eq (q_1 - p_1) + (r_1 - s_1) \
+$$
+
+By contradiction, there is never a purely mixed strategy in an equilibrium with strictly dominant strategies. $qed$
+:::
+
+Goal:
+
+$$
+y &< 0 \
+(r_1 - s_1) / ((q_1 - p_1) + (r_1 - s_1)) &< 0 \
+((q_1 - p_1) + (r_1 - s_1)) &< 0
+$$
+
+$$
+y &> 1 \
+(r_1 - s_1) / ((q_1 - p_1) + (r_1 - s_1)) &> 1 \
+((q_1 - p_1) + (r_1 - s_1)) &< (r_1 - s_1)
+$$
+
+Statement to disprove
+
+$$
+((q_1 - p_1) + (r_1 - s_1)) > (r_1 - s_1) and ((q_1 - p_1) + (r_1 - s_1)) > 0
+$$
+
+$$
+y gt.eq 0 &arrow.r.double.long not (y lt.eq 1) \
+((q_1 - p_1) + (r_1 - s_1)) > (r_1 - s_1) &arrow.r.double.long 
+$$
