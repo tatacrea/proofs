@@ -9,18 +9,195 @@ format:
 This is a summary of the written thoughtwork to wrap my head around the
 problem posed (and solved) [here](https://www.youtube.com/watch?v=j2OwxOGwadU).
 
-I now show that 
+First, we reframe the problem as a probability problem. Let us propose some highly compact arrangement of circles; the video proposes a hexagonal arrangement. This arrangement effectively encloses each circle in a hexagon whose inradius $r$ is equal to the circle's own radius. 
 
-The formula for expected values is given as $E[x] = sum (x p(x))$
+As part of our probability-based reframing, we conceive of the problem as the probability that some *random transformation* of this circle-net or lattice covers all ten dots. This means measuring the area of the lattice that is under the cover of the circles.
 
-Linearity of expectations, $E[x+y] = E[x] + E[y]$; we start with the LHS and take the RHS as the goal. Using the formula for expected values as shown above,
+The hexagon's area is given as the sum of its six constituent equilateral triangles, 
+
+```{r}
+#| label: hexagon-area
+#| include: false
+hex_multiplier <- 6 * 1/2 * (2 * tan(pi/6))
+```
+
+$$
+6 times 1/2 r (2r tan pi/6) &= 6 r^2 (tan pi/6) \
+&= `r hex_multiplier` r^2
+$$
+
+The circle's area is given as $pi r^2$; therefore, the probability that a dot is covered by a circle is
+
+```{r}
+#| label: circle-over-hex
+#| include: false
+circle_over_hex <- pi / (6 * tan(pi/6))
+```
+
+$$
+(pi r^2) / (6 tan pi/6 r^2) &= pi / (6 tan pi/6) \
+&= `r circle_over_hex`
+$$
+
+Having established the basis of the problem, we prove a result that enables us to solve the problem. As part of the probabilistic treatment of the problem, we extend the expected value of one dot and add up those of all ten. This requires that expectations be linear^[The formula for expected values is given as $E[x] = sum (x p(x))$; therefore, the expectation of some addition $x + y$ is given as $E[x + y] = sum_x sum_y ((x + y) p(x, y))$, the sums over x and y of the added values *times their joint probability*.].
+
+::: {#thm-linearity-expectations}
+Linearity of expectations: The expected value of two values added together is equal to the linear additions of the expectations of each constituent values; $E[x+y] = E[x] + E[y]$.
+:::
+
+:::{.proof}
+We start with the LHS and take the RHS as the goal. Using the formula for expected values as shown above,
 
 $$
 E[x+y] &= sum_(x,y)((x+y) + p(x,y)) \
-&= sum_x sum_y (x Pr(y|x) Pr(x)) + (y Pr(x|y) Pr(y)) \
-&= sum_x (x Pr(y|x) Pr(x)) + sum_y (y Pr(x|y) Pr(y)) \
-&= 1 sum_x Pr(x) x + 1 sum_y Pr(y) + y \
-&= E[x] + E[y]
+&= sum_x sum_y (x Pr(y|x) Pr(x)) + (y Pr(x|y) Pr(y)) && "by Bayes' rule" \
+&= sum_x (x Pr(y|x) Pr(x)) + sum_y (y Pr(x|y) Pr(y))
+$$
+
+The sum of the conditional probabilities $Pr(y|x)$ over all values of $x$ is 1 and vice-versa
+
+$$
+sum_x Pr(y|x) &= & 1 \
+sum_y Pr(x|y) &= & 1
+$$
+
+giving us
+
+$$
+sum_x (x Pr(y|x) Pr(x)) + sum_y (y Pr(x|y) Pr(y)) &=&& sum_x Pr(y|x) sum_x (x Pr(x)) \
+& && + sum_y Pr(x|y) sum_y (y Pr(y)) \
+&=&& 1 sum_x x Pr(x) + 1 sum_y y Pr(y) \
+&=&& E[x] + E[y]
+$$
+
+This chain equations shows that $E[x+y] = E[x] + E[y]$. $qed$
+:::
+
+We can therefore conceive the EV of 9.07 as the sum 
+
+$$
+sum_(i = 1)^(10) E[i]
 $$
 
 Reminding ourselves that the expected values are given for *translations of the circle-net*, an EV of 9.07 means that under the 'steelman' case of min. 9 dots under the circle (i.e., the dots are spread such that it is impossible to get any fewer), there is still at minimum a 7% chance that some translation will cover all 10 dots. This means that any arrangement of 10 dots *will* have some translation that covers all 10.
+
+{{< pagebreak >}}
+
+# To include
+- This result holds regardless of correlation between the ten dots
+  - Say, if they congregate together and are 'more often' covered together
+  - But that also means that they are 'more often' poorly covered, as in higher likelihood of only low numbers being covered
+
+{{< pagebreak >}}
+
+# Appendix
+
+me
+
+- haha i also scored the intuition points where a total expectation of 9.07 means that there is at minimum 9 points covered
+- as a matter of baseline
+- and there is a 7% probability that the way you move the circle grid brings all the points under a circle
+- so that should be tantamount to there always being a possibility for all dots to be in a circle
+- just gotta make sure that your circle placement is part of the 7%
+
+rain
+
+- i don't follow how that guarantees it
+
+me
+
+- you'd want exactly zero chance of the expected value being 10
+
+rain
+
+- like
+- a choose-1 between 0 and 10 has an ev of 5 but it could be 50:50 between 0 and 10; or 10% for any int values between 1-10
+- the ev is the same but the implications are completely different
+
+me
+
+- sure
+- but the ev here is 9.07
+- the ev is >9
+
+rain
+
+- why is that special
+
+me
+
+- by necessity it should include some probability that the circle arrangement includes all 10 points
+- because you cannot add up to an ev of over 9 when e(10) is 0
+- therefore, there is always some way of making all 10 points fit under a circle
+
+rain
+
+- doesn't that just tell you there are some dot arrangements that can fit
+- not that any dot arrangement can fit
+
+me
+
+- how so
+
+rain
+
+- if the ev is 9.07, it tells you that some arrangements will fit all 10
+- but the question is asking if all
+
+me
+
+- no
+- the way i understand it is rather that
+- given some arrangement of dots, you can expect 7% of the random 'circle pattern transformations' to hold all 10
+- so you aren't thinking of the dots themselves
+- like
+- if all the dots are clustered
+- there is also an increased possibility that fewer than 9 of the dots are in the circles given some random positioning of the circle-net
+- at the same time, it is 'made up'/compensated for by the fact that it has a higher ev of 10 dots being covered
+- so correlated or not, the ev remains the same
+- in the worst case scenario, i.e., you spreading the dots apart such that there's always at least 9 dots in the circles
+- you're minimising the chance of a 10 that way
+- but even then, there's a 7% chance at minimum of the circle transform covering all dots
+- the '9 dots as baseline' case is actually a steelman case
+- if even under this condition (worst possible dot placement) you get at least >0% of the circle-net placements yielding a 10
+- well. everything else makes it easier to get a 10.
+- (that's by the linearity of expectations rule i just proved)
+- like correlating the dots
+- which under this rule retains the same expected value
+
+rain
+
+- correlation aside, i don't follow how you can just ignore those 7% of cases
+- youre being asked if every case is satisfiable
+
+me
+
+- no, those 7% of cases are what make a 10 necessary in all possible arrangements
+- like
+- even in a hypothetical 10-dot distribution where you can only get really high numbers as a baseline
+- i.e., the baseline ev is really high assuming a null chance of a 10
+- you still cannot explain/reach the 9.07 ev
+- that necessitates, holding the arrangement of the dots fixed
+- in the worst possible arrangement...
+
+rain
+
+- wait
+- wait
+- it comes from the area
+- its the ev
+- of the translation
+
+me
+
+- yes
+- some possibility of the translation hitting all 10 
+
+rain
+
+- yeah ok that makes sense
+- even if it was 9.001 it means there's still translations that exist
+
+me
+
+- yes
