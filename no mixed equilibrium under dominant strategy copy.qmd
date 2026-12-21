@@ -65,58 +65,7 @@ $$
 
 Remember that $y$ is a probability. It therefore needs to satisfy the condition $y in [0, 1]$, which is equivalent to $y gt.eq 0 and y lt.eq 1$. 
 
-We therefore proceed to prove our statement by contradiction. To be precise, our strategy is to show that when the conditions for $y gt.eq 0$ are fulfilled, $not (y lt.eq 1)$ and vice versa.
-
-We examine the first condition. Given that $r_1 - s_1 > 0$, 
-
-$$
-(r_1 - s_1) / (q_1 - s_1 - p_1 + r_1) gt.eq 0 arrow.r.double.long (q_1 - p_1) + (r_1 - s_1) > 0
-$$
-
-Giving us
-
-$$
-(q_1 - p_1) + (r_1 - s_1) &> 0 \
-(r_1 - s_1) &> (p_1 - q_1)
-$$
-
-
-We now turn to the second condition. To satisfy it, 
-
-$$
-(r_1 - s_1) / ((q_1 - p_1) + (r_1 - s_1)) lt.eq 1
-$$
-
-We now show that $y gt.eq 0 arrow.r.double.long not (y lt.eq 1)$
-
-Once again, we note that
-
-$$
-r_1 - s_1 > 0 arrow.r.double.long (q_1 - p_1) + (r_1 - s_1) > 0
-$$
-
-$$
-(q_1 - p_1) + (r_1 - s_1) &gt.eq (r_1 - s_1) \
-(q_1 - p_1) &gt.eq 0 & "if" (r_1 - s_1) "is positive"
-$$ 
-
-Therefore, the payoffs are such that $(q_1 - p_1) + (r_1 - s_1) gt.eq 0 and (q_1 - p_1) &gt.eq 0$
-
-
-
-Which is impossible because $p_1 > q_1$ 
-
-We now show that $y lt.eq 1 arrow.r.double.long not (y gt.eq 0)$
-
-$$
-(r_1 - s_1) / ((q_1 - p_1) + (r_1 - s_1)) &lt.eq 1 \
-(r_1 - s_1) &lt.eq (q_1 - p_1) + (r_1 - s_1) \
-$$
-
-By contradiction, there is never a purely mixed strategy in an equilibrium with strictly dominant strategies. $qed$
-:::
-
-Goal:
+We therefore proceed to prove our statement by contradiction. The goal we are working towards is $y &< 0 or y &> 1$
 
 $$
 y &< 0 \
@@ -127,16 +76,24 @@ $$
 $$
 y &> 1 \
 (r_1 - s_1) / ((q_1 - p_1) + (r_1 - s_1)) &> 1 \
-((q_1 - p_1) + (r_1 - s_1)) &< (r_1 - s_1)
+0 < ((q_1 - p_1) + (r_1 - s_1)) &< (r_1 - s_1)
 $$
 
-Statement to disprove
+The only other possible scenario, the one we want to disprove[^2], is 
 
 $$
-((q_1 - p_1) + (r_1 - s_1)) > (r_1 - s_1) and ((q_1 - p_1) + (r_1 - s_1)) > 0
+(q_1 - p_1) + (r_1 - s_1) gt.eq (r_1 - s_1)
 $$
 
+[^2]: Given that $r_1 - s_1 > 0$, it follows that $(q_1 - p_1) + (r_1 - s_1) > 0$.
+
+This gives us
+
 $$
-y gt.eq 0 &arrow.r.double.long not (y lt.eq 1) \
-((q_1 - p_1) + (r_1 - s_1)) > (r_1 - s_1) &arrow.r.double.long 
+q_1 - p_1 &gt.eq 0 \
+q_1 &gt.eq p_1
 $$
+
+Which contradicts $p_1 > q_1$. Therefore, we can never obtain a valid probability value of indifference when there is a strictly dominant strategy. $qed$
+
+:::

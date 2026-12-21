@@ -1,14 +1,16 @@
 ---
-title: "Proof of no strictly mixed strategies under dominant-strategy equilibrium"
+title: "The lack of strictly mixed strategies under SDS"
 format:
   typst:
     filters:
     - typst-math
 ---
 
-Nash's theorem states that there is a mixed-strategies equilibrium for a finite-strategy game. This understanding of 'mixed strategies' includes pure strategies, as ultimately pure strategies are simply mixed strategies with probabilities $(1, 0)$ or $(0, 1)$. We therefore use the term 'strictly mixed strategies' whose constituent actions have a $Pr(s_i) in (0, 1)$.
+Nash's theorem states that there is a mixed-strategies equilibrium for every finite-strategy game. This understanding of 'mixed strategies' includes pure strategies, as ultimately pure strategies are simply mixed strategies with probabilities $(1, 0)$ or $(0, 1)$. We therefore use the term 'strictly mixed strategies', whose constituent actions have a $Pr(s_i) in (0, 1)$.
 
-We now prove that there are never any strictly mixed strategies under a dominant strategy equilibria with two players/actions. 
+::: {#thm-special}
+There are never any strictly mixed strategies under a dominant strategy equilibrium with two players and two actions.
+:::
 
 ::: {.proof}
 Suppose we have a game where $B$ strictly dominates $A$ and $d$ strictly dominates $c$,
@@ -34,14 +36,9 @@ Suppose we have a game where $B$ strictly dominates $A$ and $d$ strictly dominat
 
 with payoffs such that $p_i > q_i$ and $r_i > s_i$[^1]. To show the impossibility of a strictly mixed equilibrium under these conditions, we solve for mixed strategies.
 
-[^1]: We weaken the conditions imposed by a prisoner's dilemma setup in two ways, where
+[^1]: We weaken the conditions imposed by a prisoner's dilemma setup in two ways, where a.) we simply assert that $u_i (s_i, s_(-i)) > u_i (s'_i, s_(-i)) forall s in S_(-i)$ without claiming that $p > q > r > s$; and b.) we allow the players' payoffs to differ, hence e.g., $p_1$ and $p_2$ instead of $p$ for both
 
-    - We do not claim that $p > q > r > s$. We simply assert that $u_i  
-      (s_i, s_(-i)) > u_i (s'_i, s_(-i)) forall s in S_(-i)$
-    - We allow the players' payoffs to differ, hence e.g., $p_1$ and $p_2$ 
-      instead of $p$ for both
-
-Let $Pr(A) = x$ and $Pr(c) = y$. Assuming that player 2 plays a mixed probability $(y, 1 - y)$, player 1's payoffs are given by
+Let $Pr(A) = x$ and $Pr(c) = y$. Assuming that player 2 plays a mixed strategy with probability $(y, 1 - y)$, player 1's payoffs are given by
 
 $$
 u_1^m (A, sigma_2) &= q_1(y) + s_1(1 - y) \
@@ -58,7 +55,7 @@ u_1^m (A, sigma_2) &= u_1^m (B, sigma_2) \
 (q_1 - s_1 - p_1 + r_1)y &= r_1 - s_1 \
 $$
 
-Since $r_1 > s_1$, $r_1 - s_1 > 0$. We now state the probability $y$ in terms of the payoffs:
+We are seeking for a mixing probability by player 2 for which player 1 is indifferent between their options. Since $r_1 > s_1$, $r_1 - s_1 > 0$. We now state the probability $y$ in terms of the payoffs:
 
 $$
 y &= (r_1 - s_1) / (q_1 - s_1 - p_1 + r_1) \
@@ -67,58 +64,7 @@ $$
 
 Remember that $y$ is a probability. It therefore needs to satisfy the condition $y in [0, 1]$, which is equivalent to $y gt.eq 0 and y lt.eq 1$. 
 
-We therefore proceed to prove our statement by contradiction. To be precise, our strategy is to show that when the conditions for $y gt.eq 0$ are fulfilled, $not (y lt.eq 1)$ and vice versa.
-
-We examine the first condition. Given that $r_1 - s_1 > 0$, 
-
-$$
-(r_1 - s_1) / (q_1 - s_1 - p_1 + r_1) gt.eq 0 arrow.r.double.long (q_1 - p_1) + (r_1 - s_1) > 0
-$$
-
-Giving us
-
-$$
-(q_1 - p_1) + (r_1 - s_1) &> 0 \
-(r_1 - s_1) &> (p_1 - q_1)
-$$
-
-
-We now turn to the second condition. To satisfy it, 
-
-$$
-(r_1 - s_1) / ((q_1 - p_1) + (r_1 - s_1)) lt.eq 1
-$$
-
-We now show that $y gt.eq 0 arrow.r.double.long not (y lt.eq 1)$
-
-Once again, we note that
-
-$$
-r_1 - s_1 > 0 arrow.r.double.long (q_1 - p_1) + (r_1 - s_1) > 0
-$$
-
-$$
-(q_1 - p_1) + (r_1 - s_1) &gt.eq (r_1 - s_1) \
-(q_1 - p_1) &gt.eq 0 & "if" (r_1 - s_1) "is positive"
-$$ 
-
-Therefore, the payoffs are such that $(q_1 - p_1) + (r_1 - s_1) gt.eq 0 and (q_1 - p_1) &gt.eq 0$
-
-
-
-Which is impossible because $p_1 > q_1$ 
-
-We now show that $y lt.eq 1 arrow.r.double.long not (y gt.eq 0)$
-
-$$
-(r_1 - s_1) / ((q_1 - p_1) + (r_1 - s_1)) &lt.eq 1 \
-(r_1 - s_1) &lt.eq (q_1 - p_1) + (r_1 - s_1) \
-$$
-
-By contradiction, there is never a purely mixed strategy in an equilibrium with strictly dominant strategies. $qed$
-:::
-
-Goal:
+We therefore proceed to prove our statement by contradiction. The goal we are working towards is that we always get invalid probability values. That means, either $y$ is smaller than zero,
 
 $$
 y &< 0 \
@@ -126,19 +72,126 @@ y &< 0 \
 ((q_1 - p_1) + (r_1 - s_1)) &< 0
 $$
 
+or $y$ is larger than 1,
+
 $$
 y &> 1 \
 (r_1 - s_1) / ((q_1 - p_1) + (r_1 - s_1)) &> 1 \
-((q_1 - p_1) + (r_1 - s_1)) &< (r_1 - s_1)
+0 < ((q_1 - p_1) + (r_1 - s_1)) &< (r_1 - s_1)
 $$
 
-Statement to disprove
+The only other possible scenario, the one we want to disprove, is 
 
 $$
-((q_1 - p_1) + (r_1 - s_1)) > (r_1 - s_1) and ((q_1 - p_1) + (r_1 - s_1)) > 0
+(q_1 - p_1) + (r_1 - s_1) gt.eq (r_1 - s_1)
+$$
+
+This gives us
+
+$$
+q_1 - p_1 &gt.eq 0 \
+q_1 &gt.eq p_1
+$$
+
+Which contradicts $p_1 > q_1$. This proof can be mirrored onto player 2 for their strictly dominated strategy, provided $p_2 > q_2$ and $r_2 > s_2$.
+
+Therefore, we can never obtain a valid probability value of indifference when there is a strictly dominant strategy. This inability to solve for mixed strategies is equivalent to the non-existence of a strictly mixed equilibrium. $qed$
+:::
+
+{{< pagebreak >}}
+
+Now, I generalise the statement to a game with $n$ players and any number of strategies.
+
+::: {#thm-general}
+There are never any strictly mixed strategies under a dominant strategy equilibrium with two players/actions.
+:::
+
+::: {.proof}
+Suppose we have a game where $B$ strictly dominates $A$ and $d$ strictly dominates $c$,
+
+```{=typst}
+#align(center)[
+  #table(
+    stroke: (x, y) => (
+      left: if x < 2 or y < 2 { 0pt } else { 1pt },
+      right: if x < 2 or y < 2 { 0pt } else { 1pt },
+      top: if x < 2 or y < 2 { 0pt } else { 1pt },
+      bottom: if x < 2 or y < 2 { 0pt } else { 1pt },
+    ),
+    columns: 4,
+    align: center,
+    [], [], table.cell(colspan: 2)[Player $j in N backslash {i}$],
+    [], [], [$s_j$], [$s'_j$],
+    table.cell(rowspan: 2, align: horizon)[Player $i$], [$A$], [$q, u_j (s_j)$],   [$s, u_j (s'_j)$],
+    [$B$], [$p, u_j (s_j)$], [$r, u_j (s'_j)$],
+  )
+]
+```
+
+with payoffs such that $p > q$ and $r > s$. Note that $A$ can be expanded to multiple strictly dominated strategies and the result will still hold.
+
+We weaken a few key conditions imposed by the traditional prisoner's dilemma setup:
+
+- We do not claim that $p > q > r > s$. We simply assert that $u_i (s_i, s_(-i)) > u_i (s'_i, s_(-i)) forall s in S_(-i)$
+- We are agnostic to the other players' preference orderings
+
+To show the impossibility of a strictly mixed equilibrium under these conditions, we solve for mixed strategies.
+
+Let $Pr(A) = x$ and $Pr(s_j) = y$. Assuming that some other player $j in N backslash {i}$ plays a mixed strategy with probabilities $(y, 1 - y)$, player 1's payoffs are given by
+
+$$
+u_i^m (A, sigma_j) &= q(y) + s(1 - y) \
+&= (q - s)y + s \
+u_i^m (B, sigma_j) &= p(y) + r(1 - y) \
+&= (p - r)y + r
+$$
+
+Now, we state the condition for which player 1 is indifferent between playing A and B:
+
+$$
+u_i^m (A, sigma_j) &= u_i^m (B, sigma_j) \
+(q - s)y + s &= (p - r)y + r \
+(q - s - p + r)y &= r - s \
+$$
+
+We are seeking for a mixing probability by player $j$ for which player $i$ is indifferent between their options. Since $r_1 > s_1$, $r_1 - s_1 > 0$. We now state the probability $y$ in terms of the payoffs:
+
+$$
+y &= (r - s) / (q - s - p + r) \
+&= (r - s) / ((q - p) + (r - s))
+$$
+
+Remember that $y$ is a probability. It therefore needs to satisfy the condition $y in [0, 1]$, which is equivalent to $y gt.eq 0 and y lt.eq 1$. 
+
+We therefore proceed to prove our statement by contradiction. The goal we are working towards is $y &< 0 or y &> 1$
+
+$$
+y &< 0 \
+(r - s) / ((q - p) + (r - s)) &< 0 \
+((q - p) + (r - s)) &< 0
 $$
 
 $$
-y gt.eq 0 &arrow.r.double.long not (y lt.eq 1) \
-((q_1 - p_1) + (r_1 - s_1)) > (r_1 - s_1) &arrow.r.double.long 
+y &> 1 \
+(r - s) / ((q - p) + (r - s)) &> 1 \
+0 < ((q - p) + (r - s)) &< (r - s)
 $$
+
+The only other possible scenario, the one we want to disprove[^3], is 
+
+$$
+(q - p) + (r - s) gt.eq (r - s)
+$$
+
+[^3]: Given that $r - s > 0$, it follows that $(q - p) + (r - s) > 0$.
+
+This gives us
+
+$$
+q - p &gt.eq 0 \
+q &gt.eq p
+$$
+
+Which contradicts $p > q$. Therefore, we can never obtain a valid probability value of indifference when there is a strictly dominant strategy. $qed$
+
+:::
